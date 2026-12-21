@@ -225,18 +225,34 @@
         // Fecha fija de desbloqueo: 1 de enero de 2031 a las 00:00:00 (hora local)
         const UNLOCK_DATE = new Date(2031, 0, 1, 0, 0, 0);
 
-        // Carta codificada en Base64 compatible con UTF-8 para que no sea legible en texto plano
-        const ENCODED_LETTER_2031 = 'wqFGZWxpeiBBw7FvIE51ZXZvIDIwMzEhCgpIb3kgZXMgMSBkZSBlbmVybyB5IGVsIHJlbG9qIGFjYWJhIGRlIG1hcmNhciBlbCBtb21lbnRvIGV4YWN0byBwYXJhIGFicmlyIGVzdGUgc29icmUgcXVlIGd1YXJkw6kgcGFyYSB0aSBlbiBkaWNpZW1icmUgZGUgMjAyNi4KClNpIGVzdMOhcyBsZXllbmRvIGVzdG8sIHNpZ25pZmljYSBxdWUgZWwgdGllbXBvIGhpem8gc3UgdHJhYmFqbyB5IGVzcGVybyBxdWUgZW1wZWNlbW9zIHVuIG51ZXZvIGHDsW8ganVudG9zLiBEZXNkZSBxdWUgdGUgZGkgZXN0ZSByZWdhbG8gaGFuIHBhc2FkbyB1biBwb2NvIG3DoXMgZGUgY3VhdHJvIGHDsW9zIHkgbm8gc8OpIGPDs21vIGhhYnLDoSBjYW1iaWFkbyBudWVzdHJhIHZpZGEgZGVzZGUgZW50b25jZXMsIHBlcm8gcHVlZGUgcXVlIGhheWEgc2lkbyBlbCBwZXJpb2RvIGVuIGVsIHF1ZSBtw6FzIGNhbWJpb3MgaGF5YW1vcyBoZWNobyB5IG3DoXMgaGF5YW1vcyBhdmFuemFkbyBjb21vIHBhcmVqYS4gU3Vwb25nbyBxdWUgZXN0YXJlbW9zIHZpdmllbmRvIGp1bnRvcywgwr9kw7NuZGU/IE5vIGxvIHNhYmVtb3MsIGlndWFsIGEgZXN0YXMgYWx0dXJhcyBtaSBwaXNvIHNpZ3VlIGVuIGNvbnN0cnVjY2nDs24uCgpTZWd1cm8gcXVlIGhhYnJlbW9zIHZpYWphZG8gbXVjaG8geSBxdWUgaGFicmVtb3MgZGVzY3ViaWVydG8gbHVnYXJlcyBpbmNyZcOtYmxlcy4gTm8gY3JlbyBxdWUgaGF5YW1vcyBpZG8gYSBsYXMgR2Fsw6FwYWdvcyBwb3JxdWUsIHNpIG5vLCBlc3RhcsOhcyBsZXllbmRvIGVzdGEgY2FydGEgc29sbyBvIGVzdGFyZW1vcyBsZXnDqW5kb2xhIGVudHJlIG5vc290cm9zIGRvcyB5IHVuIGxlw7NuIG1hcmluby4KCcK/UHVlZGUgcXVlIHlhIHRlbmdhbW9zIHVuIHBsYW4gZGUgZnV0dXJvPyBCdWVubywgeW8gY3JlbyBxdWUgc8OtLiBDdWF0cm8gYcOxb3MgcGFzYW4gbXV5IHLDoXBpZG8sIHBlcm8gc2VndXJvIHF1ZSBhIGTDrWEgZGUgaG95IGVzdGFtb3MgY2FzYWRvcyBmcmVudGUgYSBsb3Mgb2pvcyBkZSBEaW9zIPCfmIouCgpFc2NyaWJpZW5kbyBlc3RvIGVuIGVsIDIwMjYsIGVzcGVybyBxdWUgZW4gZWwgMjAzMSB0b2RvIHNpZ2EgaWd1YWwsIHF1ZSBubyB0ZSBoYXlhcyBtdWVydG8gcG9yIGN1YWxxdWllciBjb3NhIHF1ZSB0ZSBwYXJlemNhIGJ1ZW5hIGlkZWEgaGFjZXIgeSBxdWUgbm8gbG8gc2VhLiBRdWUgbWUgc2lnYXMgY3VpZGFuZG8gY29tbyBsbyBoYWNlcyBhaG9yYSwgcXVlIG1lIHNpZ2FzIGhhY2llbmRvIHJlw61yIHkgcXVlIHNpZ2FzIG1pcsOhbmRvbWUgZGUgbGEgbWlzbWEgZm9ybWEuIFF1ZSBoYXlhbW9zIGV2b2x1Y2lvbmFkbyBqdW50b3MgeSBjcmVjaWRvIGNvbW8gcGFyZWphLCBxdWUgbm9zIHNpZ2Ftb3MgZWxpZ2llbmRvIGNhZGEgZMOtYSB5IHF1ZSBub3MgaGFnYW1vcyBtdXkgZmVsaWNlcyBtdXR1YW1lbnRlLiBTdXBvbmdvIHF1ZSBlbiBlc3RvcyBhw7FvcyBoYWJyZW1vcyBkaXNjdXRpZG8gbcOhcywgbWUgaW1hZ2lubyBxdWUgcG9yIHRlbmVyIHF1ZSBoYWJlciBlbGVnaWRvIG11Y2hhcyBtw6FzIGNvc2FzIGp1bnRvcywgcGVybyBsYXMgaGFicmVtb3Mgc3VwZXJhZG8geSBjcmVvIHF1ZSBubyB0ZSBoYWJyw6kgdnVlbHRvIGEgY2VycmFyIGxhIHB1ZXJ0YS4KCcK/VGVuZW1vcyBhbGfDum4gcGVycml0bz8gwr9PIHVuIGdhdGl0bz8gwr9PIHVuIGNhYmFsbG8/IMK/TyB1bmEgdmFjYT8gwr9PIHVuIHBhdG8/CgpFc3Blcm8gcXVlIHNpZ2Ftb3MgdGVuaWVuZG8gbnVlc3Ryb3MgcGVxdWXDsW9zIHBsYW5lcywgcXVlIGhheWFtb3Mgc2VndWlkbyB2aWFqYW5kbyBhIHNpdGlvcyBzb2xpdGFyaW9zLCBxdWUgaGF5YW1vcyBpZG8gbXVjaG8gYSBwZXNjYXIsIHF1ZSBhaG9yYSBtaXNtbyB0ZW5nYXMgdW5hIGNoaW1lbmVhIHkgcXVlIGxhIHVzZXMgdGFudG8gY29tbyBob3kgY3JlZXMgcXVlIGxhIHZhcyBhIHVzYXIuCgpObyBzw6kgc2kgZXN0YXJlbW9zIHBhc2FuZG8gZWwgQcOxbyBOdWV2byBqdW50b3MgbyBzaSBlc3RhcmVtb3MgbGV5ZW5kbyBlc3RvIGp1bnRvcywgbmkgcXXDqSBwcmVvY3VwYWNpb25lcyB0ZW5kcmVtb3MsIG5pIHF1w6kgY29zYXMgaGFicsOhbiBjYW1iaWFkby4gU2VndXJhbWVudGUgYWxndW5hcyBkZSBsYXMgY29zYXMgcXVlIGFsIGVzY3JpYmlyIGVzdGEgY2FydGEgbm9zIHBhcmVjZW4gaW1wb3J0YW50w61zaW1hcywgYWhvcmEgbWlzbW8sIGEgZMOtYSBkZSBob3ksIG5vcyBkYXLDoW4gaWd1YWwsIHkgb3RyYXMgcXVlIG5pIHNpcXVpZXJhIGltYWdpbmFtb3Mgc2Vyw6FuIHBhcnRlIGRlIG51ZXN0cm8gZMOtYSBhIGTDrWEuCgpBbGdvIHF1ZSBzw60gZXNwZXJvIGVzIHF1ZSBjdWFuZG8gbGVhcyBlc3RhIGNhcnRhIG1lIHNpZ2FzIHNpbnRpZW5kbyBjb21vIGNhc2EsIHF1ZSBzaWdhbW9zIHNpZW5kbyBlc2UgZXF1aXBvIHF1ZSBzb21vcyBhaG9yYSB5IHF1ZSwgaW5jbHVzbyBlbiBsb3MgZMOtYXMgZGlmw61jaWxlcywgbnVuY2Egb2x2aWRlbW9zIHBvciBxdcOpIG5vcyBlbGVnaW1vcyB5IHBvciBxdcOpIGhhY2Vtb3MgdGFuIGJ1ZW5hIHBhcmVqYS4gUXVlIGVzdG8gbG8gZGlnbyB5bywgcGVybyBlcyB2ZXJkYWQgPDMuCgpTaSBhbGdvIGhlIGFwcmVuZGlkbyBkZXNkZSBxdWUgZXN0YW1vcyBqdW50b3MgZXMgcXVlIG5vIG5lY2VzaXRvIHNhYmVyIGV4YWN0YW1lbnRlIGPDs21vIHNlcsOhIG51ZXN0cm8gZnV0dXJvIHBhcmEgdGVuZXIgZ2FuYXMgZGUgdml2aXJsbyBjb250aWdvLgoKQXPDrSBxdWUsIHNpIGVzdGFtb3MgbGV5ZW5kbyBlc3RvIGp1bnRvcywgZGFtZSB1biBiZXNvLiBZIHNpIHBvciBjYXN1YWxpZGFkIGxvIGVzdMOhcyBsZXllbmRvIHTDugSBzb2xvLCBlc3Blcm8gcXVlIHNlYSBwb3JxdWUgaGUgaWRvIGEgYnVzY2FyIGFsZ28gZGUgY29tZXIgeSBubyBwb3JxdWUgZXN0w6kgZGV0ZW5pZGEgZW4gdW4gY8OhcmNlbCBlbiBFY3VhZG9yLgoKVGUgcXVpZXJvIG11Y2jDrXNpbW8uIFBvciBsbyBxdWUgaGVtb3Mgdml2aWRvLCBwb3IgbG8gcXVlIGVzdGFtb3Mgdml2aWVuZG8geSBwb3IgdG9kbyBsbyBxdWUgbm9zIHF1ZWRhIHBvciB2aXZpci4KCllIHJlY3VlcmRhIHF1ZSBxdWllbiBlc2NyaWJpw7MgZXN0YSBjYXJ0YSBlbiAyMDI2IHlhIGVzdGFiYSBkZXNlYW5kbyBsbGVnYXIgYSBlc3RlIDIwMzEgY29udGlnbw==';
+        // Texto íntegro de la carta de 2031 en UTF-8 directo
+        const LETTER_2031_TEXT = `¡Feliz Año Nuevo 2031!
 
-        // Decodifica Base64 con soporte UTF-8
-        function decodeSecretLetter(base64Str) {
-            const binary = atob(base64Str);
-            const bytes = new Uint8Array(binary.length);
-            for (let i = 0; i < binary.length; i++) {
-                bytes[i] = binary.charCodeAt(i);
-            }
-            return new TextDecoder().decode(bytes);
-        }
+Hoy es 1 de enero y el reloj acaba de marcar el momento exacto para abrir este sobre que guardé para ti en diciembre de 2026.
+
+Si estás leyendo esto, significa que el tiempo hizo su trabajo y espero que empecemos un nuevo año juntos. Desde que te di este regalo han pasado un poco más de cuatro años y no sé cómo habrá cambiado nuestra vida desde entonces, pero puede que haya sido el periodo en el que más cambios hayamos hecho y más hayamos avanzado como pareja. Supongo que estaremos viviendo juntos, ¿dónde? No lo sabemos, igual a estas alturas mi piso sigue en construcción.
+
+Seguro que habremos viajado mucho y que habremos descubierto lugares increíbles. No creo que hayamos ido a las Galápagos porque, si no, estarás leyendo esta carta solo o estaremos leyéndola entre nosotros dos y un león marino.
+
+¿Puede que ya tengamos un plan de futuro? Bueno, yo creo que sí. Cuatro años pasan muy rápido, pero seguro que a día de hoy estamos casados frente a los ojos de Dios 😊.
+
+Escribiendo esto en el 2026, espero que en el 2031 todo siga igual, que no te hayas muerto por cualquier cosa que te parezca buena idea hacer y que no lo sea. Que me sigas cuidando como lo haces ahora, que me sigas haciendo reír y que sigas mirándome de la misma forma. Que hayamos evolucionado juntos y crecido como pareja, que nos sigamos eligiendo cada día y que nos hagamos muy felices mutuamente. Supongo que en estos años habremos discutido más, me imagino que por tener que haber elegido muchas más cosas juntos, pero las habremos superado y creo que no te habré vuelto a cerrar la puerta.
+
+¿Tenemos algún perrito? ¿O un gatito? ¿O un caballo? ¿O una vaca? ¿O un pato?
+
+Espero que sigamos teniendo nuestros pequeños planes, que hayamos seguido viajando a sitios solitarios, que hayamos ido mucho a pescar, que ahora mismo tengas una chimenea y que la uses tanto como hoy crees que la vas a usar.
+
+No sé si estaremos pasando el Año Nuevo juntos o si estaremos leyendo esto juntos, ni qué preocupaciones tendremos, ni qué cosas habrán cambiado. Seguramente algunas de las cosas que al escribir esta carta nos parecen importantísimas, ahora mismo, a día de hoy, nos darán igual, y otras que ni siquiera imaginamos serán parte de nuestro día a día.
+
+Algo que sí espero es que cuando leas esta carta me sigas sintiendo como casa, que sigamos siendo ese equipo que somos ahora y que, incluso en los días difíciles, nunca olvidemos por qué nos elegimos y por qué hacemos tan buena pareja. Que esto lo digo yo, pero es verdad <3.
+
+Si algo he aprendido desde que estamos juntos es que no necesito saber exactamente cómo será nuestro futuro para tener ganas de vivirlo contigo.
+
+Así que, si estamos leyendo esto juntos, dame un beso. Y si por casualidad lo estás leyendo tú solo, espero que sea porque he ido a buscar algo de comer y no porque esté detenida en una cárcel en Ecuador.
+
+Te quiero muchísimo. Por lo que hemos vivido, por lo que estamos viviendo y por todo lo que nos queda por vivir.
+
+Y recuerda que quien escribió esta carta en 2026 ya estaba deseando llegar a este 2031 contigo`;
 
         // Vista previa únicamente si la URL incluye ?preview=1
         const urlParams = new URLSearchParams(window.location.search);
@@ -341,12 +357,8 @@
         function showLetterView(isUnlocked) {
             if (isUnlocked) {
                 if (!letterRendered) {
-                    try {
-                        el.letterBodyContent.textContent = decodeSecretLetter(ENCODED_LETTER_2031);
-                        letterRendered = true;
-                    } catch (err) {
-                        console.error('Error al decodificar la carta:', err);
-                    }
+                    el.letterBodyContent.textContent = LETTER_2031_TEXT;
+                    letterRendered = true;
                 }
                 el.lockedEnvelopeView.classList.add('hidden');
                 el.unlockedLetterView.classList.remove('hidden');
