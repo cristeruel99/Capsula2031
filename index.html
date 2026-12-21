@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cápsula del Tiempo 2031</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display (títulos) y Lora / Inter (lectura cómoda) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Configuración de paleta clara y tipografías en Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Playfair Display"', 'Georgia', 'serif'],
+                        serif: ['"Lora"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        ivory: {
+                            50: '#FAF7F2',
+                            100: '#F3EEE6',
+                            200: '#E5DDD0',
+                            300: '#D4C8B5',
+                        },
+                        slateInk: {
+                            900: '#1E293B',
+                            700: '#334155',
+                            500: '#475569',
+                            400: '#64748B',
+                        },
+                        burgundy: {
+                            600: '#9E2E3F',
+                            700: '#8B2635',
+                            800: '#721D2A',
+                        },
+                        antiqueGold: {
+                            500: '#B8860B',
+                            600: '#9A7009',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Fondo claro, cálido y elegante con sutil textura de papel */
+        body {
+            background-color: #FAF7F2;
+            background-image:
+                radial-gradient(rgba(184, 134, 11, 0.05) 1px, transparent 1px),
+                linear-gradient(180deg, #FAF7F2 0%, #F5F0E8 100%);
+            background-size: 24px 24px, 100% 100%;
+            color: #1E293B;
+        }
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .animate-soft-pulse {
+            animation: softPulse 3.2s ease-in-out infinite;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.7s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-burgundy-700 selection:text-white">
+
+    <!-- Cabecera minimalista clara -->
+    <header class="w-full py-4 px-4 sm:px-8 flex items-center justify-between border-b border-ivory-200 bg-ivory-50/90 backdrop-blur-sm sticky top-0 z-30">
+        <div class="flex items-center gap-2.5 text-burgundy-700">
+            <i class="fa-solid fa-hourglass-half text-base"></i>
+            <span class="font-display font-semibold text-lg tracking-wide text-slateInk-900">Cápsula 2031</span>
+        </div>
+
+        <!-- Interruptor oculto: solo visible cuando se accede con ?preview=1 -->
+        <button id="togglePreviewBtn" class="hidden inline-flex items-center gap-2 px-4 py-2 text-xs font-medium rounded-full border border-ivory-300 bg-white text-slateInk-900 hover:bg-ivory-100 transition shadow-sm">
+            <i class="fa-solid fa-eye text-burgundy-700"></i>
+            <span id="togglePreviewLabel">Simular carta abierta</span>
+        </button>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="w-full max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-10 flex-grow">
+
+        <!-- Título principal -->
+        <section class="text-center space-y-4 animate-fade-in">
+            <span class="inline-block px-4 py-1 rounded-full bg-burgundy-700/10 text-burgundy-700 text-xs font-semibold uppercase tracking-widest border border-burgundy-700/20">
+                Un mensaje para el futuro
+            </span>
+            <h1 class="font-display text-4xl sm:text-5xl font-bold text-slateInk-900 leading-tight">
+                Para <span class="text-burgundy-700 italic">ti</span>, en el 2031
+            </h1>
+            <p class="text-slateInk-500 max-w-xl mx-auto text-base sm:text-lg leading-relaxed">
+                Mientras lees la carta de 2026 en papel, este sobre digital permanecerá sellado hasta el momento exacto en que deba abrirse.
+            </p>
+        </section>
+
+        <!-- Cuenta atrás en diseño claro y limpio -->
+        <section class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-ivory-200 animate-fade-in">
+            <div class="text-center space-y-6">
+                <p class="text-xs sm:text-sm uppercase tracking-[0.18em] text-slateInk-500 font-semibold">
+                    Tiempo restante para el desbloqueo
+                </p>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 max-w-2xl mx-auto">
+                    <div class="bg-ivory-50 border border-ivory-200 rounded-2xl p-4 sm:p-5">
+                        <div id="cd-days" class="font-display text-3xl sm:text-5xl font-bold text-burgundy-700">0</div>
+                        <div class="text-xs uppercase tracking-widest text-slateInk-500 mt-1.5 font-medium">Días</div>
+                    </div>
+                    <div class="bg-ivory-50 border border-ivory-200 rounded-2xl p-4 sm:p-5">
+                        <div id="cd-hours" class="font-display text-3xl sm:text-5xl font-bold text-slateInk-900">00</div>
+                        <div class="text-xs uppercase tracking-widest text-slateInk-500 mt-1.5 font-medium">Horas</div>
+                    </div>
+                    <div class="bg-ivory-50 border border-ivory-200 rounded-2xl p-4 sm:p-5">
+                        <div id="cd-minutes" class="font-display text-3xl sm:text-5xl font-bold text-slateInk-900">00</div>
+                        <div class="text-xs uppercase tracking-widest text-slateInk-500 mt-1.5 font-medium">Minutos</div>
+                    </div>
+                    <div class="bg-ivory-50 border border-ivory-200 rounded-2xl p-4 sm:p-5">
+                        <div id="cd-seconds" class="font-display text-3xl sm:text-5xl font-bold text-antiqueGold-500">00</div>
+                        <div class="text-xs uppercase tracking-widest text-slateInk-500 mt-1.5 font-medium">Segundos</div>
+                    </div>
+                </div>
+
+                <p class="text-xs sm:text-sm text-slateInk-500">
+                    Fecha de apertura: <span id="displayUnlockDate" class="font-semibold text-slateInk-900">1 de enero de 2031, 00:00</span>
+                </p>
+            </div>
+        </section>
+
+        <!-- Contenedor de la Carta: Estado SELLADO o ABIERTO -->
+        <section id="letterContainer" class="animate-fade-in">
+            <!-- Vista Sellada -->
+            <div id="lockedEnvelopeView" class="bg-white rounded-3xl p-8 sm:p-14 border border-ivory-200 shadow-sm text-center">
+                <div class="max-w-md mx-auto space-y-6">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-burgundy-700 text-white flex items-center justify-center shadow-md border-4 border-ivory-100 animate-soft-pulse">
+                        <i class="fa-solid fa-lock text-2xl"></i>
+                    </div>
+                    <div class="space-y-2.5">
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slateInk-900">Sobre Sellado hasta el 2031</h2>
+                        <p class="text-slateInk-500 leading-relaxed text-sm sm:text-base">
+                            Esta carta está guardada bajo llave en el tiempo. No podrá leerse hasta que el contador llegue a cero. Ten paciencia, las mejores cosas saben esperar.
+                        </p>
+                    </div>
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ivory-50 text-xs font-medium text-burgundy-700 border border-ivory-200">
+                        <i class="fa-solid fa-shield-halved text-antiqueGold-500"></i>
+                        <span>Protegida hasta el 1 de enero de 2031</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vista Abierta (hoja limpia de lectura cómoda) -->
+            <div id="unlockedLetterView" class="hidden bg-white rounded-3xl p-8 sm:p-12 md:p-14 shadow-sm border border-ivory-200 relative">
+                <div class="absolute top-6 right-6 text-antiqueGold-500/35 text-3xl pointer-events-none">
+                    <i class="fa-solid fa-feather-pointed"></i>
+                </div>
+                <div class="space-y-6 max-w-2xl mx-auto">
+                    <div class="border-b border-ivory-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs uppercase tracking-widest text-burgundy-700 font-semibold">Carta Desbloqueada</span>
+                        <span id="unlockedDateBadge" class="text-xs text-slateInk-500 font-medium">1 de enero de 2031, 00:00</span>
+                    </div>
+                    <div id="letterBodyContent" class="font-serif text-base sm:text-lg leading-[1.9] text-slateInk-900 whitespace-pre-line"></div>
+                    <div class="pt-6 border-t border-ivory-200 text-right">
+                        <p class="font-display italic text-lg sm:text-xl text-burgundy-700">Con todo mi amor, desde diciembre de 2026.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recordatorios en el Calendario -->
+        <section class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-ivory-200 space-y-6">
+            <div class="text-center max-w-xl mx-auto space-y-2">
+                <div class="w-11 h-11 mx-auto rounded-2xl bg-ivory-50 text-burgundy-700 flex items-center justify-center border border-ivory-200">
+                    <i class="fa-regular fa-bell text-lg"></i>
+                </div>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-slateInk-900">Que el tiempo no se olvide</h2>
+                <p class="text-sm sm:text-base text-slateInk-500">
+                    Añade un recordatorio a tu calendario para que tu móvil te avise automáticamente el 1 de enero de 2031 cuando se desbloquee esta carta.
+                </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-1">
+                <a id="googleCalendarBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-xl bg-burgundy-700 text-white text-sm sm:text-base font-medium hover:bg-burgundy-800 transition shadow-sm">
+                    <i class="fa-brands fa-google"></i>
+                    <span>Añadir a Google Calendar</span>
+                </a>
+                <button id="downloadIcsBtn" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-xl bg-ivory-100 text-slateInk-900 border border-ivory-300 text-sm sm:text-base font-medium hover:bg-ivory-200 transition shadow-sm">
+                    <i class="fa-solid fa-calendar-arrow-down text-burgundy-700"></i>
+                    <span>Descargar evento (.ics)</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Notificación flotante -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden bg-white text-slateInk-900 px-5 py-3 rounded-xl shadow-lg border border-antiqueGold-500/40 flex items-center gap-3 animate-fade-in">
+        <i class="fa-solid fa-circle-check text-antiqueGold-500"></i>
+        <span id="toastMessage" class="text-sm font-medium">Acción completada</span>
+    </div>
+
+    <!-- Pie de página -->
+    <footer class="w-full py-8 text-center text-xs text-slateInk-500 border-t border-ivory-200 bg-ivory-50">
+        <p class="font-display italic text-sm text-burgundy-700/90 mb-1">«El amor verdadero no entiende de calendarios, solo de promesas cumplidas.»</p>
+        <p>Cápsula del Tiempo Digital · Creada en diciembre de 2026 para 2031</p>
+    </footer>
+
+    <script>
+        // Fecha fija de desbloqueo: 1 de enero de 2031 a las 00:00:00 (hora local)
+        const UNLOCK_DATE = new Date(2031, 0, 1, 0, 0, 0);
+
+        // Carta codificada en Base64 compatible con UTF-8 para que no sea legible en texto plano
+        const ENCODED_LETTER_2031 = 'wqFGZWxpeiBBw7FvIE51ZXZvIDIwMzEhCgpIb3kgZXMgMSBkZSBlbmVybyB5IGVsIHJlbG9qIGFjYWJhIGRlIG1hcmNhciBlbCBtb21lbnRvIGV4YWN0byBwYXJhIGFicmlyIGVzdGUgc29icmUgcXVlIGd1YXJkw6kgcGFyYSB0aSBlbiBkaWNpZW1icmUgZGUgMjAyNi4KClNpIGVzdMOhcyBsZXllbmRvIGVzdG8sIHNpZ25pZmljYSBxdWUgZWwgdGllbXBvIGhpem8gc3UgdHJhYmFqbyB5IGVzcGVybyBxdWUgZW1wZWNlbW9zIHVuIG51ZXZvIGHDsW8ganVudG9zLiBEZXNkZSBxdWUgdGUgZGkgZXN0ZSByZWdhbG8gaGFuIHBhc2FkbyB1biBwb2NvIG3DoXMgZGUgY3VhdHJvIGHDsW9zIHkgbm8gc8OpIGPDs21vIGhhYnLDoSBjYW1iaWFkbyBudWVzdHJhIHZpZGEgZGVzZGUgZW50b25jZXMsIHBlcm8gcHVlZGUgcXVlIGhheWEgc2lkbyBlbCBwZXJpb2RvIGVuIGVsIHF1ZSBtw6FzIGNhbWJpb3MgaGF5YW1vcyBoZWNobyB5IG3DoXMgaGF5YW1vcyBhdmFuemFkbyBjb21vIHBhcmVqYS4gU3Vwb25nbyBxdWUgZXN0YXJlbW9zIHZpdmllbmRvIGp1bnRvcywgwr9kw7NuZGU/IE5vIGxvIHNhYmVtb3MsIGlndWFsIGEgZXN0YXMgYWx0dXJhcyBtaSBwaXNvIHNpZ3VlIGVuIGNvbnN0cnVjY2nDs24uCgpTZWd1cm8gcXVlIGhhYnJlbW9zIHZpYWphZG8gbXVjaG8geSBxdWUgaGFicmVtb3MgZGVzY3ViaWVydG8gbHVnYXJlcyBpbmNyZcOtYmxlcy4gTm8gY3JlbyBxdWUgaGF5YW1vcyBpZG8gYSBsYXMgR2Fsw6FwYWdvcyBwb3JxdWUsIHNpIG5vLCBlc3RhcsOhcyBsZXllbmRvIGVzdGEgY2FydGEgc29sbyBvIGVzdGFyZW1vcyBsZXnDqW5kb2xhIGVudHJlIG5vc290cm9zIGRvcyB5IHVuIGxlw7NuIG1hcmluby4KCcK/UHVlZGUgcXVlIHlhIHRlbmdhbW9zIHVuIHBsYW4gZGUgZnV0dXJvPyBCdWVubywgeW8gY3JlbyBxdWUgc8OtLiBDdWF0cm8gYcOxb3MgcGFzYW4gbXV5IHLDoXBpZG8sIHBlcm8gc2VndXJvIHF1ZSBhIGTDrWEgZGUgaG95IGVzdGFtb3MgY2FzYWRvcyBmcmVudGUgYSBsb3Mgb2pvcyBkZSBEaW9zIPCfmIouCgpFc2NyaWJpZW5kbyBlc3RvIGVuIGVsIDIwMjYsIGVzcGVybyBxdWUgZW4gZWwgMjAzMSB0b2RvIHNpZ2EgaWd1YWwsIHF1ZSBubyB0ZSBoYXlhcyBtdWVydG8gcG9yIGN1YWxxdWllciBjb3NhIHF1ZSB0ZSBwYXJlemNhIGJ1ZW5hIGlkZWEgaGFjZXIgeSBxdWUgbm8gbG8gc2VhLiBRdWUgbWUgc2lnYXMgY3VpZGFuZG8gY29tbyBsbyBoYWNlcyBhaG9yYSwgcXVlIG1lIHNpZ2FzIGhhY2llbmRvIHJlw61yIHkgcXVlIHNpZ2FzIG1pcsOhbmRvbWUgZGUgbGEgbWlzbWEgZm9ybWEuIFF1ZSBoYXlhbW9zIGV2b2x1Y2lvbmFkbyBqdW50b3MgeSBjcmVjaWRvIGNvbW8gcGFyZWphLCBxdWUgbm9zIHNpZ2Ftb3MgZWxpZ2llbmRvIGNhZGEgZMOtYSB5IHF1ZSBub3MgaGFnYW1vcyBtdXkgZmVsaWNlcyBtdXR1YW1lbnRlLiBTdXBvbmdvIHF1ZSBlbiBlc3RvcyBhw7FvcyBoYWJyZW1vcyBkaXNjdXRpZG8gbcOhcywgbWUgaW1hZ2lubyBxdWUgcG9yIHRlbmVyIHF1ZSBoYWJlciBlbGVnaWRvIG11Y2hhcyBtw6FzIGNvc2FzIGp1bnRvcywgcGVybyBsYXMgaGFicmVtb3Mgc3VwZXJhZG8geSBjcmVvIHF1ZSBubyB0ZSBoYWJyw6kgdnVlbHRvIGEgY2VycmFyIGxhIHB1ZXJ0YS4KCcK/VGVuZW1vcyBhbGfDum4gcGVycml0bz8gwr9PIHVuIGdhdGl0bz8gwr9PIHVuIGNhYmFsbG8/IMK/TyB1bmEgdmFjYT8gwr9PIHVuIHBhdG8/CgpFc3Blcm8gcXVlIHNpZ2Ftb3MgdGVuaWVuZG8gbnVlc3Ryb3MgcGVxdWXDsW9zIHBsYW5lcywgcXVlIGhheWFtb3Mgc2VndWlkbyB2aWFqYW5kbyBhIHNpdGlvcyBzb2xpdGFyaW9zLCBxdWUgaGF5YW1vcyBpZG8gbXVjaG8gYSBwZXNjYXIsIHF1ZSBhaG9yYSBtaXNtbyB0ZW5nYXMgdW5hIGNoaW1lbmVhIHkgcXVlIGxhIHVzZXMgdGFudG8gY29tbyBob3kgY3JlZXMgcXVlIGxhIHZhcyBhIHVzYXIuCgpObyBzw6kgc2kgZXN0YXJlbW9zIHBhc2FuZG8gZWwgQcOxbyBOdWV2byBqdW50b3MgbyBzaSBlc3RhcmVtb3MgbGV5ZW5kbyBlc3RvIGp1bnRvcywgbmkgcXXDqSBwcmVvY3VwYWNpb25lcyB0ZW5kcmVtb3MsIG5pIHF1w6kgY29zYXMgaGFicsOhbiBjYW1iaWFkby4gU2VndXJhbWVudGUgYWxndW5hcyBkZSBsYXMgY29zYXMgcXVlIGFsIGVzY3JpYmlyIGVzdGEgY2FydGEgbm9zIHBhcmVjZW4gaW1wb3J0YW50w61zaW1hcywgYWhvcmEgbWlzbW8sIGEgZMOtYSBkZSBob3ksIG5vcyBkYXLDoW4gaWd1YWwsIHkgb3RyYXMgcXVlIG5pIHNpcXVpZXJhIGltYWdpbmFtb3Mgc2Vyw6FuIHBhcnRlIGRlIG51ZXN0cm8gZMOtYSBhIGTDrWEuCgpBbGdvIHF1ZSBzw60gZXNwZXJvIGVzIHF1ZSBjdWFuZG8gbGVhcyBlc3RhIGNhcnRhIG1lIHNpZ2FzIHNpbnRpZW5kbyBjb21vIGNhc2EsIHF1ZSBzaWdhbW9zIHNpZW5kbyBlc2UgZXF1aXBvIHF1ZSBzb21vcyBhaG9yYSB5IHF1ZSwgaW5jbHVzbyBlbiBsb3MgZMOtYXMgZGlmw61jaWxlcywgbnVuY2Egb2x2aWRlbW9zIHBvciBxdcOpIG5vcyBlbGVnaW1vcyB5IHBvciBxdcOpIGhhY2Vtb3MgdGFuIGJ1ZW5hIHBhcmVqYS4gUXVlIGVzdG8gbG8gZGlnbyB5bywgcGVybyBlcyB2ZXJkYWQgPDMuCgpTaSBhbGdvIGhlIGFwcmVuZGlkbyBkZXNkZSBxdWUgZXN0YW1vcyBqdW50b3MgZXMgcXVlIG5vIG5lY2VzaXRvIHNhYmVyIGV4YWN0YW1lbnRlIGPDs21vIHNlcsOhIG51ZXN0cm8gZnV0dXJvIHBhcmEgdGVuZXIgZ2FuYXMgZGUgdml2aXJsbyBjb250aWdvLgoKQXPDrSBxdWUsIHNpIGVzdGFtb3MgbGV5ZW5kbyBlc3RvIGp1bnRvcywgZGFtZSB1biBiZXNvLiBZIHNpIHBvciBjYXN1YWxpZGFkIGxvIGVzdMOhcyBsZXllbmRvIHTDugSBzb2xvLCBlc3Blcm8gcXVlIHNlYSBwb3JxdWUgaGUgaWRvIGEgYnVzY2FyIGFsZ28gZGUgY29tZXIgeSBubyBwb3JxdWUgZXN0w6kgZGV0ZW5pZGEgZW4gdW4gY8OhcmNlbCBlbiBFY3VhZG9yLgoKVGUgcXVpZXJvIG11Y2jDrXNpbW8uIFBvciBsbyBxdWUgaGVtb3Mgdml2aWRvLCBwb3IgbG8gcXVlIGVzdGFtb3Mgdml2aWVuZG8geSBwb3IgdG9kbyBsbyBxdWUgbm9zIHF1ZWRhIHBvciB2aXZpci4KCllIHJlY3VlcmRhIHF1ZSBxdWllbiBlc2NyaWJpw7MgZXN0YSBjYXJ0YSBlbiAyMDI2IHlhIGVzdGFiYSBkZXNlYW5kbyBsbGVnYXIgYSBlc3RlIDIwMzEgY29udGlnbw==';
+
+        // Decodifica Base64 con soporte UTF-8
+        function decodeSecretLetter(base64Str) {
+            const binary = atob(base64Str);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) {
+                bytes[i] = binary.charCodeAt(i);
+            }
+            return new TextDecoder().decode(bytes);
+        }
+
+        // Vista previa únicamente si la URL incluye ?preview=1
+        const urlParams = new URLSearchParams(window.location.search);
+        const isPreviewModeAllowed = urlParams.get('preview') === '1';
+        let previewUnlocked = false;
+        let letterRendered = false;
+
+        // Referencias DOM
+        const el = {
+            togglePreviewBtn: document.getElementById('togglePreviewBtn'),
+            togglePreviewLabel: document.getElementById('togglePreviewLabel'),
+            displayUnlockDate: document.getElementById('displayUnlockDate'),
+            unlockedDateBadge: document.getElementById('unlockedDateBadge'),
+            letterBodyContent: document.getElementById('letterBodyContent'),
+            lockedEnvelopeView: document.getElementById('lockedEnvelopeView'),
+            unlockedLetterView: document.getElementById('unlockedLetterView'),
+            cdDays: document.getElementById('cd-days'),
+            cdHours: document.getElementById('cd-hours'),
+            cdMinutes: document.getElementById('cd-minutes'),
+            cdSeconds: document.getElementById('cd-seconds'),
+            googleCalendarBtn: document.getElementById('googleCalendarBtn'),
+            downloadIcsBtn: document.getElementById('downloadIcsBtn'),
+            toast: document.getElementById('toast'),
+            toastMessage: document.getElementById('toastMessage')
+        };
+
+        let toastTimer = null;
+
+        function showToast(msg) {
+            el.toastMessage.textContent = msg;
+            el.toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                el.toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        function formatDateEs(date) {
+            return date.toLocaleString('es-ES', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function formatCalendarDate(date) {
+            return date.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+        }
+
+        function updateCalendarLinks() {
+            const endDate = new Date(UNLOCK_DATE.getTime() + 60 * 60 * 1000);
+            const startStr = formatCalendarDate(UNLOCK_DATE);
+            const endStr = formatCalendarDate(endDate);
+            const pageUrl = window.location.href.split('?')[0];
+            const title = encodeURIComponent('Abrir Cápsula del Tiempo (2031)');
+            const details = encodeURIComponent(`Hoy es 1 de enero de 2031 y se desbloquea tu carta guardada desde diciembre de 2026. Ábrela aquí: ${pageUrl}`);
+
+            el.googleCalendarBtn.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${startStr}/${endStr}&details=${details}`;
+        }
+
+        function downloadIcsFile() {
+            const endDate = new Date(UNLOCK_DATE.getTime() + 60 * 60 * 1000);
+            const startStr = formatCalendarDate(UNLOCK_DATE);
+            const endStr = formatCalendarDate(endDate);
+            const nowStr = formatCalendarDate(new Date());
+            const pageUrl = window.location.href.split('?')[0];
+
+            const icsContent = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Capsula del Tiempo 2031//ES',
+                'CALSCALE:GREGORIAN',
+                'METHOD:PUBLISH',
+                'BEGIN:VEVENT',
+                'UID:capsula-2031-01-01@capsula',
+                `DTSTAMP:${nowStr}`,
+                `DTSTART:${startStr}`,
+                `DTEND:${endStr}`,
+                'SUMMARY:Abrir Cápsula del Tiempo (2031)',
+                `DESCRIPTION:Hoy es 1 de enero de 2031 y se desbloquea tu carta guardada desde diciembre de 2026. Ábrela en: ${pageUrl}`,
+                'BEGIN:VALARM',
+                'TRIGGER:-PT15M',
+                'ACTION:DISPLAY',
+                'DESCRIPTION:¡Tu Cápsula del Tiempo de 2031 está lista para abrirse!',
+                'END:VALARM',
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'recordatorio_capsula_2031.ics';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('Evento (.ics) descargado para tu calendario');
+        }
+
+        function showLetterView(isUnlocked) {
+            if (isUnlocked) {
+                if (!letterRendered) {
+                    try {
+                        el.letterBodyContent.textContent = decodeSecretLetter(ENCODED_LETTER_2031);
+                        letterRendered = true;
+                    } catch (err) {
+                        console.error('Error al decodificar la carta:', err);
+                    }
+                }
+                el.lockedEnvelopeView.classList.add('hidden');
+                el.unlockedLetterView.classList.remove('hidden');
+            } else {
+                el.letterBodyContent.textContent = '';
+                letterRendered = false;
+                el.lockedEnvelopeView.classList.remove('hidden');
+                el.unlockedLetterView.classList.add('hidden');
+            }
+        }
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const target = UNLOCK_DATE.getTime();
+            const diff = target - now;
+
+            if (diff <= 0) {
+                el.cdDays.textContent = '0';
+                el.cdHours.textContent = '00';
+                el.cdMinutes.textContent = '00';
+                el.cdSeconds.textContent = '00';
+                showLetterView(true);
+            } else {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                el.cdDays.textContent = days.toLocaleString('es-ES');
+                el.cdHours.textContent = String(hours).padStart(2, '0');
+                el.cdMinutes.textContent = String(minutes).padStart(2, '0');
+                el.cdSeconds.textContent = String(seconds).padStart(2, '0');
+
+                showLetterView(isPreviewModeAllowed && previewUnlocked);
+            }
+        }
+
+        if (isPreviewModeAllowed) {
+            el.togglePreviewBtn.classList.remove('hidden');
+            el.togglePreviewBtn.addEventListener('click', () => {
+                previewUnlocked = !previewUnlocked;
+                el.togglePreviewLabel.textContent = previewUnlocked ? 'Volver a sobre sellado' : 'Simular carta abierta';
+                updateCountdown();
+                showToast(previewUnlocked ? 'Vista previa activada (?preview=1)' : 'Sobre sellado activado');
+            });
+        }
+
+        el.downloadIcsBtn.addEventListener('click', downloadIcsFile);
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const formattedUnlock = formatDateEs(UNLOCK_DATE);
+            el.displayUnlockDate.textContent = formattedUnlock;
+            el.unlockedDateBadge.textContent = formattedUnlock;
+
+            updateCalendarLinks();
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        });
+    </script>
+</body>
+</html>
