@@ -3,20 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cápsula del Tiempo 2031</title>
-    
-    <!-- Tailwind CSS -->
+    <title>Capsula del Tiempo 2031</title>
+
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts: Playfair Display (títulos) y Lora / Inter (lectura cómoda) -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome para iconos -->
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- Configuración de paleta clara y tipografías en Tailwind -->
     <script>
         tailwind.config = {
             theme: {
@@ -55,7 +51,6 @@
     </script>
 
     <style>
-        /* Fondo claro, cálido y elegante con sutil textura de papel */
         body {
             background-color: #FAF7F2;
             background-image:
@@ -82,24 +77,20 @@
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-burgundy-700 selection:text-white">
 
-    <!-- Cabecera minimalista clara -->
     <header class="w-full py-4 px-4 sm:px-8 flex items-center justify-between border-b border-ivory-200 bg-ivory-50/90 backdrop-blur-sm sticky top-0 z-30">
         <div class="flex items-center gap-2.5 text-burgundy-700">
             <i class="fa-solid fa-hourglass-half text-base"></i>
-            <span class="font-display font-semibold text-lg tracking-wide text-slateInk-900">Cápsula 2031</span>
+            <span class="font-display font-semibold text-lg tracking-wide text-slateInk-900">Capsula 2031</span>
         </div>
 
-        <!-- Interruptor oculto: solo visible cuando se accede con ?preview=1 -->
         <button id="togglePreviewBtn" class="hidden inline-flex items-center gap-2 px-4 py-2 text-xs font-medium rounded-full border border-ivory-300 bg-white text-slateInk-900 hover:bg-ivory-100 transition shadow-sm">
             <i class="fa-solid fa-eye text-burgundy-700"></i>
             <span id="togglePreviewLabel">Simular carta abierta</span>
         </button>
     </header>
 
-    <!-- Contenido principal -->
     <main class="w-full max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-10 flex-grow">
 
-        <!-- Título principal -->
         <section class="text-center space-y-4 animate-fade-in">
             <span class="inline-block px-4 py-1 rounded-full bg-burgundy-700/10 text-burgundy-700 text-xs font-semibold uppercase tracking-widest border border-burgundy-700/20">
                 Un mensaje para el futuro
@@ -108,11 +99,10 @@
                 Para <span class="text-burgundy-700 italic">ti</span>, en el 2031
             </h1>
             <p class="text-slateInk-500 max-w-xl mx-auto text-base sm:text-lg leading-relaxed">
-                Mientras lees la carta de 2026 en papel, este sobre digital permanecerá sellado hasta el momento exacto en que deba abrirse.
+                Mientras lees la carta de 2026 en papel, este sobre digital permanecera sellado hasta el momento exacto en que deba abrirse.
             </p>
         </section>
 
-        <!-- Cuenta atrás en diseño claro y limpio -->
         <section class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-ivory-200 animate-fade-in">
             <div class="text-center space-y-6">
                 <p class="text-xs sm:text-sm uppercase tracking-[0.18em] text-slateInk-500 font-semibold">
@@ -122,7 +112,7 @@
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 max-w-2xl mx-auto">
                     <div class="bg-ivory-50 border border-ivory-200 rounded-2xl p-4 sm:p-5">
                         <div id="cd-days" class="font-display text-3xl sm:text-5xl font-bold text-burgundy-700">0</div>
-                        <div class="text-xs uppercase tracking-widest text-slateInk-500 mt-1.5 font-medium">Días</div>
+                        <div class="text-xs uppercase tracking-widest text-slateInk-500 mt-1.5 font-medium">Dias</div>
                     </div>
                     <div class="bg-ivory-50 border border-ivory-200 rounded-2xl p-4 sm:p-5">
                         <div id="cd-hours" class="font-display text-3xl sm:text-5xl font-bold text-slateInk-900">00</div>
@@ -144,9 +134,7 @@
             </div>
         </section>
 
-        <!-- Contenedor de la Carta: Estado SELLADO o ABIERTO -->
         <section id="letterContainer" class="animate-fade-in">
-            <!-- Vista Sellada -->
             <div id="lockedEnvelopeView" class="bg-white rounded-3xl p-8 sm:p-14 border border-ivory-200 shadow-sm text-center">
                 <div class="max-w-md mx-auto space-y-6">
                     <div class="w-20 h-20 mx-auto rounded-full bg-burgundy-700 text-white flex items-center justify-center shadow-md border-4 border-ivory-100 animate-soft-pulse">
@@ -155,7 +143,7 @@
                     <div class="space-y-2.5">
                         <h2 class="font-display text-2xl sm:text-3xl font-bold text-slateInk-900">Sobre Sellado hasta el 2031</h2>
                         <p class="text-slateInk-500 leading-relaxed text-sm sm:text-base">
-                            Esta carta está guardada bajo llave en el tiempo. No podrá leerse hasta que el contador llegue a cero. Ten paciencia, las mejores cosas saben esperar.
+                            Esta carta esta guardada bajo llave en el tiempo. No podra leerse hasta que el contador llegue a cero. Ten paciencia, las mejores cosas saben esperar.
                         </p>
                     </div>
                     <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ivory-50 text-xs font-medium text-burgundy-700 border border-ivory-200">
@@ -165,7 +153,6 @@
                 </div>
             </div>
 
-            <!-- Vista Abierta (hoja limpia de lectura cómoda) -->
             <div id="unlockedLetterView" class="hidden bg-white rounded-3xl p-8 sm:p-12 md:p-14 shadow-sm border border-ivory-200 relative">
                 <div class="absolute top-6 right-6 text-antiqueGold-500/35 text-3xl pointer-events-none">
                     <i class="fa-solid fa-feather-pointed"></i>
@@ -183,7 +170,6 @@
             </div>
         </section>
 
-        <!-- Recordatorios en el Calendario -->
         <section class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-ivory-200 space-y-6">
             <div class="text-center max-w-xl mx-auto space-y-2">
                 <div class="w-11 h-11 mx-auto rounded-2xl bg-ivory-50 text-burgundy-700 flex items-center justify-center border border-ivory-200">
@@ -191,14 +177,14 @@
                 </div>
                 <h2 class="font-display text-2xl sm:text-3xl font-bold text-slateInk-900">Que el tiempo no se olvide</h2>
                 <p class="text-sm sm:text-base text-slateInk-500">
-                    Añade un recordatorio a tu calendario para que tu móvil te avise automáticamente el 1 de enero de 2031 cuando se desbloquee esta carta.
+                    Anade un recordatorio a tu calendario para que tu movil te avise automaticamente el 1 de enero de 2031 cuando se desbloquee esta carta.
                 </p>
             </div>
 
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-1">
                 <a id="googleCalendarBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-xl bg-burgundy-700 text-white text-sm sm:text-base font-medium hover:bg-burgundy-800 transition shadow-sm">
                     <i class="fa-brands fa-google"></i>
-                    <span>Añadir a Google Calendar</span>
+                    <span>Anadir a Google Calendar</span>
                 </a>
                 <button id="downloadIcsBtn" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-xl bg-ivory-100 text-slateInk-900 border border-ivory-300 text-sm sm:text-base font-medium hover:bg-ivory-200 transition shadow-sm">
                     <i class="fa-solid fa-calendar-arrow-down text-burgundy-700"></i>
@@ -209,23 +195,19 @@
 
     </main>
 
-    <!-- Notificación flotante -->
     <div id="toast" class="fixed bottom-6 right-6 z-50 hidden bg-white text-slateInk-900 px-5 py-3 rounded-xl shadow-lg border border-antiqueGold-500/40 flex items-center gap-3 animate-fade-in">
         <i class="fa-solid fa-circle-check text-antiqueGold-500"></i>
-        <span id="toastMessage" class="text-sm font-medium">Acción completada</span>
+        <span id="toastMessage" class="text-sm font-medium">Accion completada</span>
     </div>
 
-    <!-- Pie de página -->
     <footer class="w-full py-8 text-center text-xs text-slateInk-500 border-t border-ivory-200 bg-ivory-50">
-        <p class="font-display italic text-sm text-burgundy-700/90 mb-1">«El amor verdadero no entiende de calendarios, solo de promesas cumplidas.»</p>
-        <p>Cápsula del Tiempo Digital · Creada en diciembre de 2026 para 2031</p>
+        <p class="font-display italic text-sm text-burgundy-700/90 mb-1">"El amor verdadero no entiende de calendarios, solo de promesas cumplidas."</p>
+        <p>Capsula del Tiempo Digital · Creada en diciembre de 2026 para 2031</p>
     </footer>
 
     <script>
-        // Fecha fija de desbloqueo: 1 de enero de 2031 a las 00:00:00 (hora local)
         const UNLOCK_DATE = new Date(2031, 0, 1, 0, 0, 0);
 
-        // Texto íntegro de la carta de 2031 en UTF-8 directo
         const LETTER_2031_TEXT = `¡Feliz Año Nuevo 2031!
 
 Hoy es 1 de enero y el reloj acaba de marcar el momento exacto para abrir este sobre que guardé para ti en diciembre de 2026.
@@ -234,7 +216,7 @@ Si estás leyendo esto, significa que el tiempo hizo su trabajo y espero que emp
 
 Seguro que habremos viajado mucho y que habremos descubierto lugares increíbles. No creo que hayamos ido a las Galápagos porque, si no, estarás leyendo esta carta solo o estaremos leyéndola entre nosotros dos y un león marino.
 
-¿Puede que ya tengamos un plan de futuro? Bueno, yo creo que sí. Cuatro años pasan muy rápido, pero seguro que a día de hoy estamos casados frente a los ojos de Dios 😊.
+¿Puede que ya tengamos un plan de futuro? Bueno, yo creo que sí. Cuatro años pasan muy rápido, pero seguro que a día de hoy estamos casados frente a los ojos de Dios, con una sonrisa.
 
 Escribiendo esto en el 2026, espero que en el 2031 todo siga igual, que no te hayas muerto por cualquier cosa que te parezca buena idea hacer y que no lo sea. Que me sigas cuidando como lo haces ahora, que me sigas haciendo reír y que sigas mirándome de la misma forma. Que hayamos evolucionado juntos y crecido como pareja, que nos sigamos eligiendo cada día y que nos hagamos muy felices mutuamente. Supongo que en estos años habremos discutido más, me imagino que por tener que haber elegido muchas más cosas juntos, pero las habremos superado y creo que no te habré vuelto a cerrar la puerta.
 
@@ -244,7 +226,7 @@ Espero que sigamos teniendo nuestros pequeños planes, que hayamos seguido viaja
 
 No sé si estaremos pasando el Año Nuevo juntos o si estaremos leyendo esto juntos, ni qué preocupaciones tendremos, ni qué cosas habrán cambiado. Seguramente algunas de las cosas que al escribir esta carta nos parecen importantísimas, ahora mismo, a día de hoy, nos darán igual, y otras que ni siquiera imaginamos serán parte de nuestro día a día.
 
-Algo que sí espero es que cuando leas esta carta me sigas sintiendo como casa, que sigamos siendo ese equipo que somos ahora y que, incluso en los días difíciles, nunca olvidemos por qué nos elegimos y por qué hacemos tan buena pareja. Que esto lo digo yo, pero es verdad <3.
+Algo que sí espero es que cuando leas esta carta me sigas sintiendo como casa, que sigamos siendo ese equipo que somos ahora y que, incluso en los días difíciles, nunca olvidemos por qué nos elegimos y por qué hacemos tan buena pareja. Que esto lo digo yo, pero es verdad (te quiero mucho).
 
 Si algo he aprendido desde que estamos juntos es que no necesito saber exactamente cómo será nuestro futuro para tener ganas de vivirlo contigo.
 
@@ -254,13 +236,11 @@ Te quiero muchísimo. Por lo que hemos vivido, por lo que estamos viviendo y por
 
 Y recuerda que quien escribió esta carta en 2026 ya estaba deseando llegar a este 2031 contigo`;
 
-        // Vista previa únicamente si la URL incluye ?preview=1
         const urlParams = new URLSearchParams(window.location.search);
         const isPreviewModeAllowed = urlParams.get('preview') === '1';
         let previewUnlocked = false;
         let letterRendered = false;
 
-        // Referencias DOM
         const el = {
             togglePreviewBtn: document.getElementById('togglePreviewBtn'),
             togglePreviewLabel: document.getElementById('togglePreviewLabel'),
@@ -309,8 +289,8 @@ Y recuerda que quien escribió esta carta en 2026 ya estaba deseando llegar a es
             const startStr = formatCalendarDate(UNLOCK_DATE);
             const endStr = formatCalendarDate(endDate);
             const pageUrl = window.location.href.split('?')[0];
-            const title = encodeURIComponent('Abrir Cápsula del Tiempo (2031)');
-            const details = encodeURIComponent(`Hoy es 1 de enero de 2031 y se desbloquea tu carta guardada desde diciembre de 2026. Ábrela aquí: ${pageUrl}`);
+            const title = encodeURIComponent('Abrir Capsula del Tiempo (2031)');
+            const details = encodeURIComponent(`Hoy es 1 de enero de 2031 y se desbloquea tu carta guardada desde diciembre de 2026. Abrela aqui: ${pageUrl}`);
 
             el.googleCalendarBtn.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${startStr}/${endStr}&details=${details}`;
         }
@@ -333,12 +313,12 @@ Y recuerda que quien escribió esta carta en 2026 ya estaba deseando llegar a es
                 `DTSTAMP:${nowStr}`,
                 `DTSTART:${startStr}`,
                 `DTEND:${endStr}`,
-                'SUMMARY:Abrir Cápsula del Tiempo (2031)',
-                `DESCRIPTION:Hoy es 1 de enero de 2031 y se desbloquea tu carta guardada desde diciembre de 2026. Ábrela en: ${pageUrl}`,
+                'SUMMARY:Abrir Capsula del Tiempo (2031)',
+                `DESCRIPTION:Hoy es 1 de enero de 2031 y se desbloquea tu carta guardada desde diciembre de 2026. Abrela en: ${pageUrl}`,
                 'BEGIN:VALARM',
                 'TRIGGER:-PT15M',
                 'ACTION:DISPLAY',
-                'DESCRIPTION:¡Tu Cápsula del Tiempo de 2031 está lista para abrirse!',
+                'DESCRIPTION:Tu Capsula del Tiempo de 2031 esta lista para abrirse.',
                 'END:VALARM',
                 'END:VEVENT',
                 'END:VCALENDAR'
